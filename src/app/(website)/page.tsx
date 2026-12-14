@@ -1,14 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CTA } from "@/components/website/CTA";
 import { BatteryShowcase } from "@/components/website/BatteryShowcase";
 import { BrandCard } from "@/components/website/BrandCard";
 import { BrandLogo } from "@/components/website/BrandLogo";
+import { HomeHero } from "@/components/website/HeroRotator";
 import { ProductCardItem } from "@/components/website/ProductCard";
 import { SectionHeading } from "@/components/website/SectionHeading";
 import { SectionImage } from "@/components/website/SectionImage";
 import { COMPANY, GROUP_BRANDS } from "@/lib/brand";
-import { IMAGES } from "@/lib/images";
+import { HERO_SLIDES, IMAGES } from "@/lib/images";
 import {
   allProducts,
   brandProducts,
@@ -21,57 +21,25 @@ import {
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <Image
-          src={IMAGES.hero}
-          alt="Electric scooter"
-          fill
-          priority
-          className="hero__bg"
-          sizes="100vw"
-        />
-        <div className="site-container hero__inner">
-          <div className="hero__brand-row">
-            <Image
-              src={IMAGES.logo}
-              alt="Kalpana Traders"
-              width={56}
-              height={56}
-              className="hero__logo"
-            />
-            {GROUP_BRANDS.map((b) => (
-              <BrandLogo key={b.id} brandId={b.id} size={44} className="hero__brand-icon" />
-            ))}
-          </div>
-          <h1>
-            <span>Kalpana Traders</span> — Powering India&apos;s EV Future
-          </h1>
-          <p className="hero__tagline">{COMPANY.tagline}</p>
-          <div className="hero__actions">
-            <Link href="/products" className="btn btn--primary">
-              Explore Products
-            </Link>
-            <Link href="/dealers" className="btn btn--outline-light">
-              Become a Dealer
-            </Link>
-          </div>
-          <div className="hero__stats">
-            {stats.map((s) => (
-              <div key={s.label} className="hero__stat">
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
+      <HomeHero slides={[...HERO_SLIDES]} />
+
+      <section className="stats-ribbon" aria-label="Company highlights">
+        <div className="site-container stats-ribbon__inner">
+          {stats.map((s) => (
+            <div key={s.label} className="stats-ribbon__item">
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="section section--alt">
+      <section className="section">
         <div className="site-container">
           <SectionHeading
             eyebrow="Group Companies"
             title={`Brands of ${COMPANY.legalName}`}
-            description="One parent company powering three specialised brands across electric mobility, battery technology, and electronics — from Noida, Uttar Pradesh."
+            description="One parent company powering three specialised brands across electric mobility, battery technology, and electronics."
             align="center"
           />
           <div className="card-grid card-grid--3">
@@ -79,7 +47,7 @@ export default function HomePage() {
               <BrandCard key={brand.id} brand={brand} />
             ))}
           </div>
-          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
+          <div className="section__footer">
             <Link href="/brands" className="btn btn--ghost">
               Explore All Brands
             </Link>
@@ -87,10 +55,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--alt">
         <div className="site-container">
           <div className="split-section">
-            <SectionImage src={IMAGES.factory} alt="Manufacturing facility Noida" />
+            <SectionImage src={IMAGES.factoryFloor} alt="Manufacturing facility Noida" />
             <div className="split-section__content">
               <SectionHeading
                 eyebrow="About Us"
@@ -105,12 +73,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--alt">
+      <section className="section">
         <div className="site-container">
           <SectionHeading
             eyebrow="Product Portfolio"
             title="50+ Products · 3 Manufacturing Divisions"
-            description="Electric scooters, lithium battery packs, motor controllers, displays, chargers, and EV components — all manufactured under Kalpana Traders."
+            description="Electric scooters, lithium battery packs, motor controllers, displays, chargers, and EV components — all under Kalpana Traders."
             align="center"
           />
           {GROUP_BRANDS.map((brand) => {
@@ -129,7 +97,7 @@ export default function HomePage() {
               </div>
             );
           })}
-          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
+          <div className="section__footer">
             <Link href="/products" className="btn btn--primary">
               View All {allProducts.length} Products
             </Link>
@@ -139,7 +107,7 @@ export default function HomePage() {
 
       <BatteryShowcase />
 
-      <section className="section">
+      <section className="section section--alt">
         <div className="site-container">
           <SectionHeading
             eyebrow="Why Kalpana Traders"
@@ -158,7 +126,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--alt">
+      <section className="section">
         <div className="site-container">
           <div className="split-section">
             <div className="split-section__content">

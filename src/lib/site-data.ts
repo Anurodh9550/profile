@@ -11,8 +11,8 @@ export type Product = {
 export const stats = [
   { value: "3 Brands", label: "SPARS Electric · Battery · Killa Electronics" },
   { value: "50+", label: "Products across manufacturing divisions" },
-  { value: "Noida", label: "Manufacturing hub in Uttar Pradesh" },
   { value: "Noida", label: "Manufacturing hub · Sector 63A" },
+  { value: "2026", label: "Expansion roadmap through 2030" },
 ];
 
 export const brandProducts: Record<string, Product[]> = {

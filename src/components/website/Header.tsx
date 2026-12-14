@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { COMPANY, NAV_MENU } from "@/lib/brand";
+import { COMPANY, COMPANY_MANAGEMENT_URL, NAV_MENU } from "@/lib/brand";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -141,6 +141,14 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
+          <a
+            href={COMPANY_MANAGEMENT_URL}
+            className="btn btn--ghost btn--sm site-header__cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Kalpana Desk
+          </a>
           <Link href="/contact" className="btn btn--primary btn--sm site-header__cta">
             Contact Us
           </Link>
@@ -205,6 +213,16 @@ export function Header() {
               </div>
             );
           })}
+          <a
+            href={COMPANY_MANAGEMENT_URL}
+            className="btn btn--primary btn--sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            style={{ marginTop: "0.75rem", alignSelf: "flex-start" }}
+          >
+            Kalpana Desk
+          </a>
         </nav>
       )}
     </header>

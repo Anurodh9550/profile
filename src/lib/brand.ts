@@ -23,6 +23,7 @@ export const COMPANY = {
 
 export const SPARS_ELECTRIC_WEBSITE = "https://www.sparselectric.com/" as const;
 export const KILLA_ELECTRONICS_WEBSITE = "https://kilaelectronics.com/" as const;
+export const COMPANY_MANAGEMENT_URL = "https://company-pi-iota.vercel.app/" as const;
 
 export const GROUP_BRANDS: GroupBrand[] = [
   {
@@ -121,6 +122,7 @@ export const NAV_MENU: NavItem[] = [
       { label: "Manufacturing", href: "/manufacturing" },
       { label: "Company Profile", href: "/profile" },
       { label: "Company Profile PDF", href: "/company-profile" },
+      { label: "Kalpana Desk", href: COMPANY_MANAGEMENT_URL },
     ],
   },
   {

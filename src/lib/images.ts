@@ -2,6 +2,7 @@ export const IMAGES = {
   logo: "/brands/kalpana-traders-logo.svg",
   hero: "/images/sections/hero.jpg",
   factory: "/images/scooters/scooter-lineup-4colors.png",
+  factoryFloor: "/images/sections/factory.jpg",
   team: "/images/sections/team.jpg",
   about: "/images/scooters/scooter-lineup-3colors.png",
   battery: "/images/battery/spars-battery-premium.png",
@@ -18,6 +19,45 @@ export const IMAGES = {
     lineup6: "/images/scooters/scooter-lineup-6colors.png",
   },
 } as const;
+
+/** Homepage hero rotation — product shots sit inside the frame, photos fill it */
+export const HERO_SLIDES = [
+  {
+    src: IMAGES.scooters.lineup6,
+    alt: "SPARS Electric scooter range",
+    label: "Scooters",
+    caption: "SPARS Electric — six colourways",
+    fit: "contain",
+  },
+  {
+    src: IMAGES.factoryFloor,
+    alt: "Noida manufacturing facility",
+    label: "Factory",
+    caption: "Assembly floor · Sector 63A",
+    fit: "cover",
+  },
+  {
+    src: IMAGES.battery,
+    alt: "SPARS Battery packs",
+    label: "Battery",
+    caption: "SPARS lithium packs, 48V range",
+    fit: "contain",
+  },
+  {
+    src: IMAGES.warehouse,
+    alt: "Warehouse and dispatch",
+    label: "Dispatch",
+    caption: "Dealer-ready packaging and delivery",
+    fit: "cover",
+  },
+  {
+    src: IMAGES.electronics,
+    alt: "Killa Electronics components",
+    label: "Electronics",
+    caption: "Killa controllers, displays and chargers",
+    fit: "cover",
+  },
+] as const;
 
 export const BRAND_LOGOS = {
   "kalpana-traders": "/brands/kalpana-traders-logo.svg",
